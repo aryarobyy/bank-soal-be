@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 	"latih.in-be/internal/controller"
+	"latih.in-be/internal/docs"
 	"latih.in-be/internal/middleware"
 	"latih.in-be/internal/repository"
 	"latih.in-be/internal/route"
@@ -102,6 +103,8 @@ func setupRoutes(r *gin.Engine, ctrl *Controllers, userRepo repository.UserRepos
 	r.Static("/files", "./storages/files")
 
 	api := r.Group("/api")
+
+	docs.Mount(r, api) // /api/docs, /api/openapi.json
 
 	route.UserRoutes(api, ctrl.User, userRepo)
 	route.ExamRoutes(api, ctrl.Exam, userRepo)
